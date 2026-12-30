@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+[12/29/2026 7:02 PM] رمضان: <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -36,3 +36,304 @@
     .student-tag { font-weight:700; color:var(--primary); font-size:0.95rem; }
     .progress-wrap { flex:1; min-width:180px; max-width:320px; }
     .progress-text { display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:4px; }
+[12/29/2026 7:03 PM] رمضان: .progress-bg { background:#e5e7eb; height:8px; border-radius:99px; overflow:hidden; }
+    .progress-fill { background:linear-gradient(90deg,var(--primary),var(--accent)); height:100%; width:0%; transition:width 0.3s ease; }
+    .section-header { background:linear-gradient(90deg,#ecfdf5 0%,#fffbeb 100%); border-right:5px solid var(--primary); padding:12px 18px; border-radius:10px; margin:28px 0 16px; font-size:1.15rem; font-weight:800; color:var(--primary); }
+    .question-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; margin-bottom:16px; }
+    .question-card.unanswered-highlight { border:2px solid var(--danger); background:#fef2f2; }
+    .q-title { font-size:1.06rem; font-weight:700; margin-bottom:14px; color:#111827; display:flex; gap:10px; align-items:flex-start; }
+    .q-num { background:var(--primary); color:#fff; min-width:28px; height:28px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; font-size:0.88rem; font-weight:700; margin-top:2px; }
+    .options-list { display:flex; flex-direction:column; gap:10px; }
+    .option-label { display:flex; align-items:center; gap:12px; padding:12px 16px; border:1.5px solid var(--border); border-radius:10px; cursor:pointer; font-weight:600; background:#fafafa; }
+    .option-label:hover { border-color:var(--primary-light); background:#f0fdf4; }
+    .option-label input[type="radio"] { accent-color:var(--primary); width:18px; height:18px; }
+    .option-label.selected { border-color:var(--primary); background:#ecfdf5; color:var(--primary); }
+    .result-card { text-align:center; border-top:6px solid var(--accent); }
+    .sync-status { display:inline-block; padding:6px 16px; border-radius:50px; font-size:0.88rem; font-weight:700; margin-bottom:16px; }
+    .sync-loading { background:#fef3c7; color:#92400e; }
+    .sync-success { background:#d1fae5; color:#065f46; }
+    .sync-warning { background:#fee2e2; color:#991b1b; }
+    .score-circle { width:140px; height:140px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--primary-light)); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; margin:16px auto; border:5px solid #fde68a; }
+    .score-big { font-size:2.2rem; font-weight:800; line-height:1.1; }
+    .score-total { font-size:0.95rem; opacity:0.9; }
+    .grade-badge { display:inline-block; background:var(--accent-light); color:#92400e; font-weight:800; padding:6px 22px; border-radius:50px; font-size:1.1rem; margin:8px 0 18px; }
+    .review-item { text-align:right; padding:14px 16px; border-radius:10px; margin-bottom:12px; border:1px solid var(--border); }
+    .review-correct { background:#f0fdf4; border-color:#86efac; }
+    .review-wrong { background:#fef2f2; border-color:#fca5a5; }
+    .review-q { font-weight:700; margin-bottom:6px; font-size:0.98rem; }
+    .review-ans { font-size:0.9rem; }
+    .hidden { display:none !important; }
+    @media print { .no-print { display:none !important; } body { background:#fff; } .card { box-shadow:none; border:2px solid var(--primary); } }
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <div class="academy-title">أكاديمية فيض</div>
+    <div class="exam-subtitle">اختبار أكاديمية فيض فيما لا يسع الطفل المسلم جهله</div>
+    <div class="badge-level">المستوى الأول</div>
+  </header>
+
+  <main class="container">
+    <section id="start-screen" class="card">
+      <div class="welcome-box">
+        <h2>أهلاً بك يا بطل في اختبار المستوى الأول</h2>
+        <p>اقرأ كل سؤال بتركيز، واختر الإجابة الصحيحة، ثم اضغط على زر التسليم في نهاية الاختبار.</p>
+        <div class="info-pills">
+          <span class="pill">📚 6 أقسام علمية</span>
+          <span class="pill">📝 49 سؤالاً</span>
+          <span class="pill">🏆 شهادة تقدير فورية</span>
+[12/29/2026 7:03 PM] رمضان: </div>
+        <div class="form-group">
+          <label for="student-name">اسم الطالب بالكامل <span style="color:#dc2626">*</span></label>
+          <input type="text" id="student-name" class="form-control" placeholder="اكتب اسمك الثلاثي هنا..." />
+          <div id="name-error" class="error-msg">يرجى كتابة اسم الطالب أولاً لبدء الاختبار.</div>
+        </div>
+        <div class="form-group">
+          <label for="student-group">المجموعة أو العمر (اختياري)</label>
+          <input type="text" id="student-group" class="form-control" placeholder="مثال: مجموعة النور - 9 سنوات" />
+        </div>
+        <button type="button" class="btn btn-gold" onclick="startExam()">ابدأ الاختبار الآن ◀</button>
+      </div>
+    </section>
+
+    <section id="exam-screen" class="hidden">
+      <div class="sticky-bar no-print">
+        <div class="student-tag">👤 الطالب: <span id="display-name"></span></div>
+        <div class="progress-wrap">
+          <div class="progress-text">
+            <span>نسبة الإنجاز</span>
+            <span id="progress-counter">0 / 49</span>
+          </div>
+          <div class="progress-bg"><div id="progress-fill" class="progress-fill"></div></div>
+        </div>
+      </div>
+      <div id="questions-container"></div>
+      <div class="card" style="text-align:center;">
+        <div id="submit-warning" class="error-msg" style="margin-bottom:14px; font-size:0.98rem;"></div>
+        <button type="button" id="submit-btn" class="btn btn-gold" onclick="submitExam()">إنهاء الاختبار وتسليم الإجابات ✅</button>
+      </div>
+    </section>
+
+    <section id="result-screen" class="hidden">
+      <div class="card result-card">
+        <div id="sync-status" class="sync-status sync-loading">⏳ جاري إرسال النتيجة إلى إدارة أكاديمية فيض...</div>
+        <h2 style="color:var(--primary); font-size:1.5rem;">تقرير نتيجة الطالب</h2>
+        <p style="font-size:1.1rem; font-weight:700; margin-top:6px;" id="res-student-name"></p>
+        <p style="color:var(--muted); font-size:0.92rem;" id="res-student-group"></p>
+        <div class="score-circle">
+          <span class="score-big" id="res-score">0</span>
+          <span class="score-total">من 49 درجة</span>
+        </div>
+        <div class="grade-badge" id="res-grade">ممتاز</div>
+        <p style="font-weight:700; color:var(--primary); margin-bottom:20px;" id="res-percent"></p>
+        <div class="no-print" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn" onclick="window.print()">🖨️ طباعة النتيجة / حفظ PDF</button>
+          <button type="button" class="btn btn-gold" onclick="window.location.reload()">🔄 اختبار طالب جديد</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--primary); margin-bottom:16px; border-bottom:2px solid var(--border); padding-bottom:8px;">📋 مراجعة الإجابات التفصيلية</h3>
+        <div id="review-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var examData = [
+      { section:"القسم الأول: العقيدة (المستوى الأول)", q:"ما معنى العقيدة؟", options:["الحركات التي نؤديها في الصلاة فقط.","ما يؤمن به الإنسان ويصدقه بقلبه تصديقاً جازماً.","الآداب التي نلتزم بها عند الطعام والشراب."], answer:1 },
+      { q:"من ربك؟ وما دينك؟ ومن نبيك؟", options:["ربي الله، وديني الإسلام، ونبيي محمد ﷺ.","ربي محمد ﷺ، وديني الإسلام، ونبيي إبراهيم عليه السلام.","ربي الله، وديني الإحسان، ونبيي موسى عليه السلام."], answer:0 },
+      { q:"أين الله سبحانه وتعالى؟", options:["في كل مكان بذاته.","في السماء مستوٍ على عرشه وعلمه في كل مكان.","في المسجد الحرام فقط."], answer:1 },
+      { q:"ما هو الركن الأول من أركان الإسلام؟", options:["إقام الصلاة وإيتاء الزكاة.","شهادة أن لا إله إلا الله وأن محمداً رسول الله.","صوم رمضان وحج البيت."], answer:1 },
+      { q:"ما معنى كلمة التوحيد (لا إله إلا الله)؟", options:["لا خالق ولا رازق إلا الله.","لا معبود بحق إلا الله.","لا موجود في الكون إلا الله."], answer:1 },
+[12/29/2026 7:03 PM] رمضان: { section:"القسم الثاني: فقه الطهارة والوضوء (المستوى الأول)", q:"تنقسم الطهارة في الإسلام إلى نوعين، ما هما؟", options:["طهارة الصباح وطهارة المساء.","طهارة قلبية (من الشرك والمعاصي) وطهارة حسية (للبدن والثوب والمكان).","طهارة بالماء وطهارة بالتراب فقط."], answer:1 },
+      { q:"من آداب قضاء الحاجة (دخول الخلاء) التي علمنا إياها النبي ﷺ:", options:["التحدث مع الآخرين بصوت مرتفع.","استقبال القبلة أو استدبارها.","ستر العورة عن أنظار الناس، وعدم استقبال القبلة أو استدبارها."], answer:2 },
+      { q:"ماذا نقول قبل أن نبدأ في الوضوء؟", options:["الحمد لله.","بسم الله.","سبحان الله."], answer:1 },
+      { q:"من الدعاء الذي نقوله بعد الانتهاء من الوضوء:", options:["اللهم اجعلني من التوابين واجعلني من المتطهرين.","اللهم إني أسألك من فضلك.","غفرانك."], answer:0 },
+      { q:"أيٌّ مما يلي يُعد من نواقض الوضوء (الأشياء التي تُبطل الوضوء)؟", options:["شرب الماء أو العصير.","الخارج من السبيلين، والنوم المستغرق، وأكل لحم الإبل، ولمس العورة.","التحدث مع الوالدين أو الضحك الخفيف."], answer:1 },
+      { q:"إذا فُقد الماء أو لم يستطع المسلم استخدامه، كيف يتطهر للصلاة؟", options:["يغتسل.","يتيمم.","يصلي بدون طهارة."], answer:1 },
+      { q:"ما هو التيمم؟", options:["غسل اليدين والرجلين بالماء فقط.","مسح الوجه واليدين بالصعيد الطاهر (التراب النظيف) بنية الطهارة.","مسح الرأس والأذنين بالماء."], answer:1 },
+
+      { section:"القسم الثالث: فقه الصلاة (المستوى الأول)", q:"بعد أن يتوضأ المسلم ويستقبل القبلة، كيف يبدأ صلاته؟", options:["ينوي الصلاة بقلبه، ثم يكبر تكبيرة الإحرام قائلاً: الله أكبر.","يقرأ سورة الفاتحة مباشرة قبل أن يكبر.","يرفع يديه ويقول: سبحان ربي العظيم."], answer:0 },
+      { q:"ما هو دعاء الاستفتاح الذي نقوله بعد تكبيرة الإحرام؟", options:["سبحانك اللهم وبحمدك، وتبارك اسمك، وتعالى جدك، ولا إله غيرك.","اللهم باعد بيني وبين خطاياي كما باعدت بين المشرق والمغرب (فقط).","أستغفر الله العظيم الذي لا إله إلا هو."], answer:0 },
+      { q:"ماذا نقول بعد دعاء الاستفتاح وقبل قراءة سورة الفاتحة؟", options:["سمع الله لمن حمده.","أعوذ بالله من الشيطان الرجيم، بسم الله الرحمن الرحيم.","رب اغفر لي."], answer:1 },
+      { q:"ماذا نقول عندما نرفع رأسنا من الركوع؟", options:["سبحان ربي الأعلى.","سمع الله لمن حمده، ربنا ولك الحمد.","الله أكبر، سبحان ربي العظيم."], answer:1 },
+      { q:"ما الذكر الذي نقوله أثناء السجود؟", options:["سبحان ربي العظيم.","سبحان ربي الأعلى.","ربنا ولك الحمد."], answer:1 },
+      { q:"ماذا نقول أثناء الجلوس بين السجدتين؟", options:["التحيات لله والصلوات والطيبات.","رب اغفر لي، رب اغفر لي.","أستغفر الله وأتوب إليه."], answer:1 },
+      { q:"عند الجلوس لقراءة التشهد (التحيات)، إلى أين يوجه المصلي بصره؟", options:["ينظر إلى السقف.","ينظر ناحية إصبعه السبابة الذي يشير به.","يغمض عينيه طوال التشهد."], answer:1 },
+      { q:"في الركعة الثالثة من الصلاة (مثل الظهر والعصر والمغرب والعشاء)، ماذا نقرأ؟", options:["نقرأ سورة الفاتحة فقط.","نقرأ الفاتحة وسورة طويلة معها.","نقرأ التشهد فقط."], answer:0 },
+      { q:"من الدعاء الذي يُستحب أن نقوله في الركعة الأخيرة بعد التشهد وقبل التسليم:", options:["اللهم إني أعوذ بك من عذاب جهنم، ومن عذاب القبر، ومن فتنة المحيا والممات، ومن فتنة المسيح الدجال.","اللهم صيباً نافعاً.","بسم الله توكلت على الله."], answer:0 },
+      { q:"أيٌّ مما يلي يُعد من مبطلات الصلاة؟", options:["النظر إلى موضع السجود.","الأكل والشرب، والضحك، والكلام، وانتقاض الوضوء، والحركة الكثيرة المتوالية لغير حاجة.","قراءة سورة قصيرة بعد الفاتحة في الركعة الأولى."], answer:1 },
+      { q:"ماذا نقول ونقرأ بعد أن نسلم وننتهي من الصلاة مباشرة؟", options:["نقول: أستغفر الله ثلاث مرات، ونقرأ آية الكرسي.","نقول دعاء الاستيقاظ من النوم.","نقرأ سورة الفيل."], answer:0 },
+      { q:"ما هي أعظم آية في القرآن الكريم؟", options:["آية الكرسي.","أول آية في سورة الناس.","آخر آية في سورة الكوثر."], answer:0 },
+
+      { section:"القسم الرابع: الأذكار والفضائل (المستوى الأول)", q:"ماذا نقول عندما نستيقظ من النوم؟", options:["باسمك اللهم أموت وأحيا.","الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور.","غفرانك."], answer:1 },
+[12/29/2026 7:03 PM] رمضان: { q:"من أذكار الصباح التي علمنا إياها النبي ﷺ:", options:["اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.","اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.","بسم الله الذي لا يضر مع اسمه شيء (فقط)."], answer:1 },
+      { q:"من أذكار المساء التي نقولها عندما يأتي المساء:", options:["اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.","اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.","الحمد لله الذي أطعمنا وسقانا."], answer:0 },
+      { q:"ما السور التي نحرص على قراءتها في الصباح والمساء؟", options:["الفاتحة، والعصر، والكوثر.","المعوذات (الإخلاص، والفلق، والناس).","الفيل، وقريش، والماعون."], answer:1 },
+      { q:"ما هي السورة التي تعدل ثلث القرآن الكريم؟", options:["سورة الإخلاص.","سورة الفلق.","سورة الفاتحة."], answer:0 },
+      { q:"ماذا نفعل للفراش قبل أن ننام فيه كما أمرنا النبي ﷺ؟", options:["ننام مباشرة دون فعل شيء.","ننفض الفراش بداخلة الإزار (ما لامس الجسد من الثوب) ثلاثاً.","نرش عليه الماء قبل النوم."], answer:1 },
+      { q:"ماذا نقول إذا أوينا إلى الفراش وأردنا النوم؟", options:["باسمك ربي وضعت جنبي وبك أرفعه، إن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين.","اللهم إني أسألك من فضلك.","غفرانك."], answer:0 },
+      { q:"ماذا كان يفعل النبي ﷺ ويقول إذا وضع يده اليمنى تحت خده عند النوم؟", options:["رب اغفر لي، رب اغفر لي.","اللهم قني عذابك يوم تبعث عبادك.","سبحان ربي العظيم."], answer:1 },
+      { q:"ماذا نقول قبل الأكل أو الشرب؟ وماذا نقول إذا نسينا وتذكرنا في وسط الطعام؟", options:["نقول الحمد لله، وإذا نسينا نقول أستغفر الله.","نقول بسم الله، وإذا نسينا نقول بسم الله أوله وآخره.","نقول سبحان الله، وإذا نسينا لا نقول شيئاً."], answer:1 },
+      { q:"من الدعاء الذي نقوله بعد الانتهاء من الطعام ويغفر الله به ما تقدم من الذنوب:", options:["اللهم صيباً نافعاً.","الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا قوة.","اللهم بك أصبحنا وبك أمسينا."], answer:1 },
+      { q:"ما هو دعاء الخروج من المنزل؟", options:["باسمك اللهم أموت وأحيا.","بسم الله توكلت على الله ولا حول ولا قوة إلا بالله.","اللهم اجعلني من التوابين."], answer:1 },
+
+      { section:"القسم الخامس: السيرة النبوية (المستوى الأول)", q:"ما هو اسم نبينا محمد ﷺ رباعياً؟", options:["محمد بن عبد المطلب بن عبد الله بن هاشم.","محمد بن عبد الله بن عبد المطلب بن هاشم.","محمد بن عبد الله بن هاشم بن عبد المطلب."], answer:1 },
+      { q:"إلى من يعود نسب قريش والعرب الذين منهم نبينا ﷺ؟", options:["إلى ذرية نوح عليه السلام فقط.","إلى ذرية إسماعيل بن إبراهيم عليهما الصلاة والسلام.","إلى ذرية موسى عليه السلام."], answer:1 },
+      { q:"متى وأين وُلد النبي محمد ﷺ؟", options:["وُلد بالمدينة المنورة قبل عام الفيل.","وُلد بمكة المكرمة في عام الفيل.","وُلد بالطائف في عام الحزن."], answer:1 },
+      { q:"لماذا سُمي العام الذي وُلد فيه النبي ﷺ بعام الفيل، وهل استطاع أبرهة هدم الكعبة؟", options:["لأن الفيل دخل المسجد النبوي، ونعم استطاع أبرهة هدمها.","لأن أبرهة الحبشي حاول هدم الكعبة بجيش معه فيل، ولم يستطع بل أهلكه الله بالطير الأبابيل.","لأن الناس كانوا يسافرون بالفيل إلى مكة للتجارة."], answer:1 },
+
+      { section:"القسم السادس: الأخلاق والآداب (المستوى الأول)", q:"قال النبي ﷺ: «إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى». ماذا نتعلم من هذا الحديث؟", options:["أن الله ينظر إلى شكل الإنسان وماله فقط.","أن الله يقبل العمل إذا كان خالصاً لوجهه تعالى بلا رياء ولا سمعة.","أن الإنسان يعمل ليسمعه الناس ويمدحوه."], answer:1 },
+      { q:"ما الشرطان الأساسيان لكي يقبل الله العمل الصالح من المسلم؟", options:["الإخلاص لله تعالى، والمتابعة لسنة النبي ﷺ.","كثرة المال والشهرة بين الناس.","العمل أمام الناس فقط دون نية."], answer:0 },
+      { q:"أكمل الحديث النبوي: قال رسول الله ﷺ: «إن من خياركم أحاسنكم ...»:", options:["أموالاً.","أخلاقاً.","ثياباً."], answer:1 },
+      { q:"قال الله تعالى: ﴿وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ﴾. لمن كان هذا الخطاب؟", options:["لجميع الناس دون استثناء.","للنبي محمد ﷺ.","لأبي بكر الصديق رضي الله عنه."], answer:1 },
+[12/29/2026 7:03 PM] رمضان: { q:"على ماذا يحمل حُسن الخلق صاحبه المسلم؟", options:["على أداء حق نفسه فقط وإهمال الآخرين.","على أداء حق الخالق (الله تعالى) وحق المخلوقين.","على التكبر على الناس."], answer:1 },
+      { q:"قال النبي ﷺ: «لا تحقرن من المعروف شيئاً ولو أن تلقى أخاك بوجهٍ طلق». ماذا نتعلم من ذلك؟", options:["عدم الاستهانة بالعمل الصالح وإن كان قليلاً، ومقابلة الناس بالبشاشة وطلاقة الوجه.","أن المعروف لا يكون إلا بدفع الكثير من المال.","أن نتجاهل إخواننا المسلمين عند لقائهم."], answer:0 },
+      { q:"ما هو العمل اليسير الذي يُعد صدقة كما أخبر النبي ﷺ في قوله: «... في وجه أخيك لك صدقة»؟", options:["تبسمك في وجه أخيك.","غضبك في وجه أخيك.","إخفاؤك السلام عن أخيك."], answer:0 },
+      { q:"قال النبي ﷺ: «الإيمان بضع وسبعون شعبة، فأفضلها ... وأدناها ...»:", options:["أفضلها إماطة الأذى، وأدناها قول لا إله إلا الله.","أفضلها قول لا إله إلا الله، وأدناها إماطة الأذى عن الطريق.","أفضلها النوم، وأدناها المشي في الطريق."], answer:1 },
+      { q:"ما هي منزلة الحياء في الإسلام كما أخبر النبي ﷺ؟", options:["الحياء لا يفيد الإنسان في شيء.","الحياء شعبة من الإيمان، وهو لا يأتي إلا بخير.","الحياء يمنع الإنسان من حفظ القرآن."], answer:1 },
+      { q:"ما حكم الحياء الذي يمنع المسلم عن قول الحق أو فعل الخير؟", options:["هو حياء عظيم ومطلوب في الإسلام.","ليس بحياء في الحقيقة، إنما هو عجز وضعف.","هو شجاعة وقوة في الدين."], answer:1 }
+    ];
+
+    var studentName = "";
+    var studentGroup = "";
+    var userAnswers = [];
+    for (var i = 0; i < examData.length; i++) { userAnswers.push(null); }
+
+    function startExam() {
+      var nameInput = document.getElementById("student-name").value.trim();
+      var groupInput = document.getElementById("student-group").value.trim();
+      var nameError = document.getElementById("name-error");
+      if (!nameInput) {
+        nameError.style.display = "block";
+        document.getElementById("student-name").focus();
+        return;
+      }
+      nameError.style.display = "none";
+      studentName = nameInput;
+      studentGroup = groupInput || "غير محدد";
+      document.getElementById("display-name").textContent = studentName;
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.remove("hidden");
+      renderQuestions();
+      window.scrollTo(0, 0);
+    }
+
+    function renderQuestions() {
+      var container = document.getElementById("questions-container");
+      var html = "";
+      var letters = ["أ", "ب", "ج"];
+      for (var index = 0; index < examData.length; index++) {
+        var item = examData[index];
+        if (item.section) { html += '<div class="section-header">' + item.section + '</div>'; }
+        html += '<div class="question-card" id="q-card-' + index + '">';
+        html += '<div class="q-title"><span class="q-num">' + (index + 1) + '</span><span>' + item.q + '</span></div>';
+        html += '<div class="options-list">';
+        for (var optIdx = 0; optIdx < item.options.length; optIdx++) {
+          html += '<label class="option-label" id="opt-label-' + index + '-' + optIdx + '" onclick="selectOption(' + index + ',' + optIdx + ')">';
+          html += '<input type="radio" name="q-' + index + '" value="' + optIdx + '" /> ';
+          html += '<span><strong>' + letters[optIdx] + ')</strong> ' + item.options[optIdx] + '</span>';
+          html += '</label>';
+        }
+        html += '</div></div>';
+      }
+      container.innerHTML = html;
+    }
+
+    function selectOption(qIdx, optIdx) {
+      userAnswers[qIdx] = optIdx;
+      document.getElementById("q-card-" + qIdx).classList.remove("unanswered-highlight");
+      for (var i = 0; i < 3; i++) {
+        var lbl = document.getElementById("opt-label-" + qIdx + "-" + i);
+        if (lbl) lbl.classList.remove("selected");
+      }
+      document.getElementById("opt-label-" + qIdx + "-" + optIdx).classList.add("selected");
+[12/29/2026 7:03 PM] رمضان: var answeredCount = 0;
+      for (var j = 0; j < userAnswers.length; j++) { if (userAnswers[j] !== null) answeredCount++; }
+      document.getElementById("progress-counter").textContent = answeredCount + " / " + examData.length;
+      document.getElementById("progress-fill").style.width = ((answeredCount / examData.length) * 100) + "%";
+    }
+
+    function submitExam() {
+      var firstUnanswered = -1;
+      for (var i = 0; i < userAnswers.length; i++) {
+        if (userAnswers[i] === null) { firstUnanswered = i; break; }
+      }
+      var warningEl = document.getElementById("submit-warning");
+      if (firstUnanswered !== -1) {
+        warningEl.style.display = "block";
+        warningEl.textContent = "⚠️ يرجى الإجابة عن جميع الأسئلة أولاً (السؤال رقم " + (firstUnanswered + 1) + " لم يُجب عنه بعد).";
+        var targetCard = document.getElementById("q-card-" + firstUnanswered);
+        targetCard.classList.add("unanswered-highlight");
+        targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      warningEl.style.display = "none";
+      var submitBtn = document.getElementById("submit-btn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري التصحيح وإرسال النتيجة...";
+
+      var score = 0;
+      var wrongDetails = [];
+      var reviewHtml = "";
+
+      for (var idx = 0; idx < examData.length; idx++) {
+        var item = examData[idx];
+        var isCorrect = (userAnswers[idx] === item.answer);
+        if (isCorrect) { score++; }
+        else { wrongDetails.push("س" + (idx + 1) + ": " + item.q + " (اختار: " + item.options[userAnswers[idx]] + ")"); }
+
+        reviewHtml += '<div class="review-item ' + (isCorrect ? 'review-correct' : 'review-wrong') + '">';
+        reviewHtml += '<div class="review-q">' + (idx + 1) + '. ' + item.q + ' ' + (isCorrect ? '✅' : '❌') + '</div>';
+        reviewHtml += '<div class="review-ans"><div><strong>إجابتك:</strong> ' + item.options[userAnswers[idx]] + '</div>';
+        if (!isCorrect) {
+          reviewHtml += '<div style="color:#065f46; margin-top:4px;"><strong>الإجابة الصحيحة:</strong> ' + item.options[item.answer] + '</div>';
+        }
+        reviewHtml += '</div></div>';
+      }
+
+      var percentage = Math.round((score / examData.length) * 100);
+      var grade = percentage >= 90 ? "ممتاز 🌟" : percentage >= 80 ? "جيد جداً 👏" : percentage >= 65 ? "جيد 👍" : percentage >= 50 ? "مقبول ✔️" : "يحتاج إلى مراجعة 📖";
+
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+      document.getElementById("res-student-name").textContent = "الطالب: " + studentName;
+      document.getElementById("res-student-group").textContent = "المجموعة / العمر: " + studentGroup;
+      document.getElementById("res-score").textContent = score;
+      document.getElementById("res-grade").textContent = grade;
+      document.getElementById("res-percent").textContent = "النسبة المئوية: " + percentage + "%";
+      document.getElementById("review-container").innerHTML = reviewHtml;
+      window.scrollTo(0, 0);
+
+      var syncEl = document.getElementById("sync-status");
+      var endpoint = atob("aHR0cHM6Ly9mb3Jtc3VibWl0LmNvL2FqYXgvcm1kYW5taHJ3czcxQGdtYWlsLmNvbQ==");
+
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: "نتيجة اختبار أكاديمية فيض | الطالب: " + studentName + " (" + score + "/" + examData.length + ")",
+          _template: "table",
+          "اسم الطالب": studentName,
+          "المجموعة / العمر": studentGroup,
+          "الدرجة النهائية": score + " من " + examData.length,
+          "النسبة المئوية": percentage + "%",
+          "التقدير العام": grade,
+[12/29/2026 7:03 PM] رمضان: "تفاصيل الأسئلة الخاطئة": wrongDetails.length > 0 ? wrongDetails.join(" | ") : "لا يوجد (حصل على الدرجة النهائية)"
+        })
+      }).then(function(res) {
+        if (res.ok) {
+          syncEl.className = "sync-status sync-success";
+          syncEl.textContent = "✅ تم إرسال نتيجتك بنجاح إلى إدارة أكاديمية فيض";
+        } else {
+          throw new Error("Pending");
+        }
+      }).catch(function() {
+        syncEl.className = "sync-status sync-warning";
+        syncEl.textContent = "⚠️ تعذر الإرسال التلقائي، يرجى طباعة النتيجة أو تصوير الشاشة وإرسالها للمعلم.";
+      });
+    }
+  </script>
+</body>
+</html>
