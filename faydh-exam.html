@@ -35,8 +35,7 @@
     .sticky-bar { position:sticky; top:0; z-index:100; background:rgba(255,255,255,0.96); border-bottom:1px solid var(--border); padding:12px 20px; margin-bottom:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.04); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .student-tag { font-weight:700; color:var(--primary); font-size:0.95rem; }
     .progress-wrap { flex:1; min-width:180px; max-width:320px; }
-    .progress-text { display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:4px; }
-[12/29/2026 7:03 PM] رمضان: .progress-bg { background:#e5e7eb; height:8px; border-radius:99px; overflow:hidden; }
+    .progress-text { display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:4px;.progress-bg { background:#e5e7eb; height:8px; border-radius:99px; overflow:hidden; }
     .progress-fill { background:linear-gradient(90deg,var(--primary),var(--accent)); height:100%; width:0%; transition:width 0.3s ease; }
     .section-header { background:linear-gradient(90deg,#ecfdf5 0%,#fffbeb 100%); border-right:5px solid var(--primary); padding:12px 18px; border-radius:10px; margin:28px 0 16px; font-size:1.15rem; font-weight:800; color:var(--primary); }
     .question-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; margin-bottom:16px; }
@@ -82,7 +81,6 @@
           <span class="pill">📚 6 أقسام علمية</span>
           <span class="pill">📝 49 سؤالاً</span>
           <span class="pill">🏆 شهادة تقدير فورية</span>
-[12/29/2026 7:03 PM] رمضان: </div>
         <div class="form-group">
           <label for="student-name">اسم الطالب بالكامل <span style="color:#dc2626">*</span></label>
           <input type="text" id="student-name" class="form-control" placeholder="اكتب اسمك الثلاثي هنا..." />
@@ -145,7 +143,7 @@
       { q:"أين الله سبحانه وتعالى؟", options:["في كل مكان بذاته.","في السماء مستوٍ على عرشه وعلمه في كل مكان.","في المسجد الحرام فقط."], answer:1 },
       { q:"ما هو الركن الأول من أركان الإسلام؟", options:["إقام الصلاة وإيتاء الزكاة.","شهادة أن لا إله إلا الله وأن محمداً رسول الله.","صوم رمضان وحج البيت."], answer:1 },
       { q:"ما معنى كلمة التوحيد (لا إله إلا الله)؟", options:["لا خالق ولا رازق إلا الله.","لا معبود بحق إلا الله.","لا موجود في الكون إلا الله."], answer:1 },
-[12/29/2026 7:03 PM] رمضان: { section:"القسم الثاني: فقه الطهارة والوضوء (المستوى الأول)", q:"تنقسم الطهارة في الإسلام إلى نوعين، ما هما؟", options:["طهارة الصباح وطهارة المساء.","طهارة قلبية (من الشرك والمعاصي) وطهارة حسية (للبدن والثوب والمكان).","طهارة بالماء وطهارة بالتراب فقط."], answer:1 },
+      { section:"القسم الثاني: فقه الطهارة والوضوء (المستوى الأول)", q:"تنقسم الطهارة في الإسلام إلى نوعين، ما هما؟", options:["طهارة الصباح وطهارة المساء.","طهارة قلبية (من الشرك والمعاصي) وطهارة حسية (للبدن والثوب والمكان).","طهارة بالماء وطهارة بالتراب فقط."], answer:1 },
       { q:"من آداب قضاء الحاجة (دخول الخلاء) التي علمنا إياها النبي ﷺ:", options:["التحدث مع الآخرين بصوت مرتفع.","استقبال القبلة أو استدبارها.","ستر العورة عن أنظار الناس، وعدم استقبال القبلة أو استدبارها."], answer:2 },
       { q:"ماذا نقول قبل أن نبدأ في الوضوء؟", options:["الحمد لله.","بسم الله.","سبحان الله."], answer:1 },
       { q:"من الدعاء الذي نقوله بعد الانتهاء من الوضوء:", options:["اللهم اجعلني من التوابين واجعلني من المتطهرين.","اللهم إني أسألك من فضلك.","غفرانك."], answer:0 },
@@ -167,7 +165,7 @@
       { q:"ما هي أعظم آية في القرآن الكريم؟", options:["آية الكرسي.","أول آية في سورة الناس.","آخر آية في سورة الكوثر."], answer:0 },
 
       { section:"القسم الرابع: الأذكار والفضائل (المستوى الأول)", q:"ماذا نقول عندما نستيقظ من النوم؟", options:["باسمك اللهم أموت وأحيا.","الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور.","غفرانك."], answer:1 },
-[12/29/2026 7:03 PM] رمضان: { q:"من أذكار الصباح التي علمنا إياها النبي ﷺ:", options:["اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.","اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.","بسم الله الذي لا يضر مع اسمه شيء (فقط)."], answer:1 },
+      { q:"من أذكار الصباح التي علمنا إياها النبي ﷺ:", options:["اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.","اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.","بسم الله الذي لا يضر مع اسمه شيء (فقط)."], answer:1 },
       { q:"من أذكار المساء التي نقولها عندما يأتي المساء:", options:["اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.","اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.","الحمد لله الذي أطعمنا وسقانا."], answer:0 },
       { q:"ما السور التي نحرص على قراءتها في الصباح والمساء؟", options:["الفاتحة، والعصر، والكوثر.","المعوذات (الإخلاص، والفلق، والناس).","الفيل، وقريش، والماعون."], answer:1 },
       { q:"ما هي السورة التي تعدل ثلث القرآن الكريم؟", options:["سورة الإخلاص.","سورة الفلق.","سورة الفاتحة."], answer:0 },
